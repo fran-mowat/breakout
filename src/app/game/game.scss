@@ -13,7 +13,7 @@ canvas{
     width: 360px;
     text-align: center;
     z-index: 1;
-    animation: pulse 3s ease-in-out infinite;
+    animation: pulse 5s linear infinite;
 }
 
 .instructionText.hide{
@@ -22,22 +22,18 @@ canvas{
 
 @keyframes pulse {
     0%{
-        opacity: 100%;
-    } 
+        opacity: 0%;
+    }
 
-    25%{
+    20%{
         opacity: 100%;
     }
 
-    50%{
-        opacity: 0%;
-    } 
-
-    75%{
+    80%{
         opacity: 100%;
     }
 
     100%{
-        opacity: 100%;
+        opacity: 0%;
     }
 }
