@@ -20,12 +20,12 @@ export class Game {
   private padelSpeed = 15;
 
   private ballRadius = 30;
-  private ballX: number;
-  private ballY = 60;
+  private ballX!: number;
+  private ballY!: number;
   private ballSpeedX = 5;
   private ballSpeedY = 5;
 
-  private continue = true;
+  private continue = false;
 
   constructor(private ngZone: NgZone){
     this.canvasWidth = window.innerWidth;
@@ -33,11 +33,6 @@ export class Game {
 
     this.padelX = (this.canvasWidth / 2) - (this.padelWidth / 2);
     this.padelY = this.canvasHeight - this.padelHeight;
-
-    this.ballX = this.canvasWidth / 2;
-    
-    const ballDirection = Math.floor(Math.random() * 2);
-    this.ballSpeedX = ballDirection ? 3 : -3;
   }
 
   ngOnInit(){
@@ -48,7 +43,9 @@ export class Game {
 
     this.ctx = this.canvas.getContext("2d")!;
 
-    this.ngZone.runOutsideAngular(() => this.gameLoop());
+    this.drawElements();
+
+    document.addEventListener('click', this.runGame);
 
     document.addEventListener('keydown', this.movePadel);
     document.addEventListener('mousemove', this.movePadel);
@@ -124,12 +121,12 @@ export class Game {
     // stop movement if ball hits ground
     else if (this.ballY > (this.canvasHeight - this.ballRadius)){
       this.continue = false;
-      document.addEventListener('click', this.resetGame);
+      document.addEventListener('click', this.runGame);
     }
   }
 
-  private resetGame = () => {
-    document.removeEventListener('click', this.resetGame);
+  private runGame = () => {
+    document.removeEventListener('click', this.runGame);
 
     this.ballX = this.canvasWidth / 2;
     this.ballY = 60;
