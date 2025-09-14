@@ -17,7 +17,7 @@ export class Game {
   private padelHeight = 30;
   private padelX: number;
   private padelY: number;
-  private padelSpeed = 3
+  private padelSpeed = 5;
 
   private ballRadius = 30;
   private ballX: number;
@@ -50,16 +50,28 @@ export class Game {
     this.ngZone.runOutsideAngular(() => this.gameLoop());
 
     this.drawElements();
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight'){
+        this.movePadel(this.padelSpeed);
+      } else if (e.key === 'ArrowLeft'){
+        this.movePadel(-this.padelSpeed);
+      }
+    });
+  }
+
+  private movePadel(speed: number){
+    this.padelX += speed;
   }
 
   private gameLoop = () => {
-    this.updateBall();
+    this.moveBall();
     this.drawElements();
 
     requestAnimationFrame(this.gameLoop);
   }
 
-  private updateBall(){
+  private moveBall(){
     this.ballX += this.ballSpeedX;
     this.ballY += this.ballSpeedY;
 
