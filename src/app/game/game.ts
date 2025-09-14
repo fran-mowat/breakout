@@ -25,6 +25,8 @@ export class Game {
   private ballSpeedX = 3;
   private ballSpeedY = 3;
 
+  private continue = true;
+
   constructor(private ngZone: NgZone){
     this.canvasWidth = window.innerWidth;
     this.canvasHeight = window.innerHeight;
@@ -35,7 +37,6 @@ export class Game {
     this.ballX = (this.canvasWidth / 2) - (this.ballRadius / 2);
     
     const ballDirection = Math.floor(Math.random() * 2);
-
     this.ballSpeedX = ballDirection ? 3 : -3;
   }
 
@@ -48,8 +49,6 @@ export class Game {
     this.ctx = this.canvas.getContext("2d")!;
 
     this.ngZone.runOutsideAngular(() => this.gameLoop());
-
-    this.drawElements();
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight'){
@@ -65,10 +64,10 @@ export class Game {
 
       this.canvas.width = this.canvasWidth; 
       this.canvas.height = this.canvasHeight;
-    })
+    });
   }
 
-  private movePadel(speed: number){
+  private movePadel = (speed: number) => {
     // move padel right if not at right border
     if ((speed > 0) && (this.padelX + this.padelWidth < this.canvasWidth)){
       this.padelX += speed;
@@ -81,13 +80,15 @@ export class Game {
   }
 
   private gameLoop = () => {
-    this.moveBall();
     this.drawElements();
+    this.moveBall();
 
-    requestAnimationFrame(this.gameLoop);
+    if (this.continue){
+      requestAnimationFrame(this.gameLoop);
+    }
   }
 
-  private moveBall(){
+  private moveBall = () => {
     this.ballX += this.ballSpeedX;
     this.ballY += this.ballSpeedY;
 
@@ -108,12 +109,12 @@ export class Game {
 
     // stop movement if ball hits ground
     else if (this.ballY > (this.canvasHeight - this.ballRadius)){
-      this.ballSpeedX = 0; 
-      this.ballSpeedY = 0;
+      this.continue = false;
+      document.addEventListener('keydown', this.resetGame);
     }
   }
 
-  private drawElements(){
+  private drawElements = () => {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
     this.ctx.fillStyle = "#2222ff";
@@ -123,5 +124,23 @@ export class Game {
     this.ctx.beginPath();
     this.ctx.arc(this.ballX, this.ballY, this.ballRadius, 0, 2 * Math.PI);
     this.ctx.fill();
+  }
+
+  private resetGame = (e: KeyboardEvent) => {
+    if (e.key === ' '){
+      document.removeEventListener('keydown', this.resetGame);
+
+      this.padelX = (this.canvasWidth / 2) - (this.padelWidth / 2);
+      this.padelY = this.canvasHeight - this.padelHeight;
+
+      this.ballX = (this.canvasWidth / 2) - (this.ballRadius / 2);
+      this.ballY = 60;
+      
+      const ballDirection = Math.floor(Math.random() * 2);
+      this.ballSpeedX = ballDirection ? 3 : -3;
+
+      this.continue = true;
+      this.ngZone.runOutsideAngular(() => this.gameLoop());
+    }
   }
 }
