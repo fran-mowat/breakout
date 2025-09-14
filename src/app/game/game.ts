@@ -7,31 +7,51 @@ import { Component } from '@angular/core';
   styleUrl: './game.scss'
 })
 export class Game {
-  ngOnInit(){
-    this.initialiseCanvas();
+  private canvas!: HTMLCanvasElement;
+  private ctx!: CanvasRenderingContext2D;
+  
+  private canvasWidth: number; 
+  private canvasHeight: number; 
+
+  private padelWidth = 300;
+  private padelHeight = 30;
+  private padelX: number;
+  private padelY: number;
+
+  private ballRadius = 30;
+  private ballX: number;
+  private ballY = 60;
+
+  constructor(){
+    this.canvasWidth = window.innerWidth;
+    this.canvasHeight = window.innerHeight;
+
+    this.padelX = (this.canvasWidth / 2) - (this.padelWidth / 2);
+    this.padelY = this.canvasHeight - this.padelHeight;
+
+    this.ballX = (this.canvasWidth / 2) - (this.ballRadius / 2);
   }
 
-  initialiseCanvas(){
-    const canvas = document.querySelector('canvas') as HTMLCanvasElement; 
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    const ctx = canvas.getContext("2d")!;
-
-    ctx.fillStyle = "#2222ff";
-    const padelHeight = 30;
-    const padelWidth = 300;
-    ctx.fillRect(
-      (canvas.width / 2) - (padelWidth / 2), 
-      canvas.height - padelHeight, 
-      padelWidth, 
-      padelHeight
-    );
+  ngOnInit(){
+    this.canvas = document.querySelector('canvas') as HTMLCanvasElement;
     
-    ctx.fillStyle = "#ff2222";
-    const ballRadius = 30;
-    ctx.beginPath();
-    ctx.arc((canvas.width / 2) - (ballRadius / 2), 60, ballRadius, 0, 2 * Math.PI);
-    ctx.fill();
+    this.canvas.width = this.canvasWidth;
+    this.canvas.height = this.canvasHeight;
+
+    this.ctx = this.canvas.getContext("2d")!;
+
+    this.drawElements();
+  }
+
+  drawElements(){
+    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+    this.ctx.fillStyle = "#2222ff";
+    this.ctx.fillRect(this.padelX, this.padelY, this.padelWidth, this.padelHeight);
+    
+    this.ctx.fillStyle = "#ff2222";
+    this.ctx.beginPath();
+    this.ctx.arc(this.ballX, this.ballY, this.ballRadius, 0, 2 * Math.PI);
+    this.ctx.fill();
   }
 }
