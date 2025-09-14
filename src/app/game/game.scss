@@ -3,20 +3,25 @@ canvas{
     display: block;
 }
 
-.instructionText{
+#instructionText{
     font-family: 'Courier New', Courier, monospace;
     text-transform: uppercase;
     font-size: 40px;
     position: fixed;
     top: calc(50vh - 50px);
-    left: calc(50vw - 180px);
-    width: 360px;
+    left: calc(50vw - 200px);
+    width: 400px;
     text-align: center;
     z-index: 1;
-    animation: pulse 5s linear infinite;
+    opacity: 0%;
+    animation: pulse 5s linear infinite 5s;
 }
 
-.instructionText.hide{
+#instructionText.first{
+    animation-delay: 0s;
+}
+
+#instructionText.hide{
     display: none;
 }
 

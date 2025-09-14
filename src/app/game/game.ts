@@ -89,6 +89,11 @@ export class Game {
     // stop movement if ball hits ground
     else if (this.ballY > (this.canvasHeight - this.ballRadius)){
       this.continue = false;
+
+      const instructionText = document.querySelector('#instructionText') as HTMLElement;
+      instructionText.innerHTML = 'Click to restart';
+      instructionText.classList.remove('hide');
+
       document.addEventListener('click', this.runGame);
     }
   }
@@ -123,8 +128,8 @@ export class Game {
   private runGame = () => {
     document.removeEventListener('click', this.runGame);
 
-    const instructionText = document.querySelector('.instructionText') as HTMLElement;
-    instructionText.classList.add('hide');
+    const instructionText = document.querySelector('#instructionText') as HTMLElement;
+    instructionText.classList = 'hide';
 
     this.ballX = this.canvasWidth / 2;
     this.ballY = 60;
