@@ -107,6 +107,12 @@ export class Game {
     // move padel to mouse position
     else if (e instanceof MouseEvent){
       this.padelX = e.clientX - (this.padelWidth / 2);
+
+      if (this.padelX < 0){
+        this.padelX = 0;
+      } else if (this.padelX > this.canvasWidth - this.padelWidth){
+        this.padelX = this.canvasWidth - this.padelWidth;
+      }
     }
   }
 
