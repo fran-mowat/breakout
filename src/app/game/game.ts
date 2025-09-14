@@ -58,6 +58,14 @@ export class Game {
         this.movePadel(-this.padelSpeed);
       }
     });
+
+    window.addEventListener('resize', () => {
+      this.canvasWidth = window.innerWidth;
+      this.canvasHeight = window.innerHeight;
+
+      this.canvas.width = this.canvasWidth; 
+      this.canvas.height = this.canvasHeight;
+    })
   }
 
   private movePadel(speed: number){
