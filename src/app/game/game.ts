@@ -17,13 +17,13 @@ export class Game {
   private padelHeight = 30;
   private padelX: number;
   private padelY: number;
-  private padelSpeed = 10;
+  private padelSpeed = 15;
 
   private ballRadius = 30;
   private ballX: number;
   private ballY = 60;
-  private ballSpeedX = 3;
-  private ballSpeedY = 3;
+  private ballSpeedX = 5;
+  private ballSpeedY = 5;
 
   private continue = true;
 
@@ -50,13 +50,8 @@ export class Game {
 
     this.ngZone.runOutsideAngular(() => this.gameLoop());
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight'){
-        this.movePadel(this.padelSpeed);
-      } else if (e.key === 'ArrowLeft'){
-        this.movePadel(-this.padelSpeed);
-      }
-    });
+    document.addEventListener('keydown', this.movePadel);
+    document.addEventListener('mousemove', this.movePadel);
 
     window.addEventListener('resize', () => {
       this.canvasWidth = window.innerWidth;
@@ -67,15 +62,22 @@ export class Game {
     });
   }
 
-  private movePadel = (speed: number) => {
-    // move padel right if not at right border
-    if ((speed > 0) && (this.padelX + this.padelWidth < this.canvasWidth)){
-      this.padelX += speed;
+  private movePadel = (e: Event) => {
+    if (e instanceof KeyboardEvent){
+      // move padel right if not at right border
+      if ((e.key === 'ArrowRight') && (this.padelX + this.padelWidth < this.canvasWidth)){
+        this.padelX += this.padelSpeed;
+      }
+
+      // move padel left if not at left border
+      if ((e.key === 'ArrowLeft') && (this.padelX > 0)){
+        this.padelX += -this.padelSpeed;
+      }
     }
 
-    // move padel left if not at left border
-    if ((speed < 0) && (this.padelX > 0)){
-      this.padelX += speed;
+    // move padel to mouse position
+    else if (e instanceof MouseEvent){
+      this.padelX = e.clientX - (this.padelWidth / 2);
     }
   }
 
@@ -86,6 +88,18 @@ export class Game {
     if (this.continue){
       requestAnimationFrame(this.gameLoop);
     }
+  }
+
+  private drawElements = () => {
+    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+    this.ctx.fillStyle = "#2222ff";
+    this.ctx.fillRect(this.padelX, this.padelY, this.padelWidth, this.padelHeight);
+    
+    this.ctx.fillStyle = "#ff2222";
+    this.ctx.beginPath();
+    this.ctx.arc(this.ballX, this.ballY, this.ballRadius, 0, 2 * Math.PI);
+    this.ctx.fill();
   }
 
   private moveBall = () => {
@@ -112,18 +126,6 @@ export class Game {
       this.continue = false;
       document.addEventListener('keydown', this.resetGame);
     }
-  }
-
-  private drawElements = () => {
-    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-
-    this.ctx.fillStyle = "#2222ff";
-    this.ctx.fillRect(this.padelX, this.padelY, this.padelWidth, this.padelHeight);
-    
-    this.ctx.fillStyle = "#ff2222";
-    this.ctx.beginPath();
-    this.ctx.arc(this.ballX, this.ballY, this.ballRadius, 0, 2 * Math.PI);
-    this.ctx.fill();
   }
 
   private resetGame = (e: KeyboardEvent) => {
