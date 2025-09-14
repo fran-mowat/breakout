@@ -82,8 +82,8 @@ export class Game {
   }
 
   private gameLoop = () => {
-    this.drawElements();
     this.moveBall();
+    this.drawElements();
 
     if (this.continue){
       requestAnimationFrame(this.gameLoop);
@@ -130,9 +130,6 @@ export class Game {
 
   private resetGame = () => {
     document.removeEventListener('click', this.resetGame);
-
-    this.padelX = (this.canvasWidth / 2) - (this.padelWidth / 2);
-    this.padelY = this.canvasHeight - this.padelHeight;
 
     this.ballX = this.canvasWidth / 2;
     this.ballY = 60;
