@@ -1,23 +1,4 @@
 canvas{
     overflow: hidden;
     display: block;
-
-    .padel{
-        background-color: var(--red);
-        height: 30px;
-        width: 200px;
-        position: absolute;
-        bottom: 0;
-        left: 30px;
-    }
-
-    .ball{
-        background-color: var(--blue);
-        border-radius: 50%;
-        height: 50px;
-        width: 50px;
-        position: absolute;
-        top: 50px;
-        left: 500px;
-    }
 }
