@@ -13,8 +13,31 @@ canvas{
     width: 360px;
     text-align: center;
     z-index: 1;
+    animation: pulse 3s ease-in-out infinite;
 }
 
 .instructionText.hide{
     display: none;
+}
+
+@keyframes pulse {
+    0%{
+        opacity: 100%;
+    } 
+
+    25%{
+        opacity: 100%;
+    }
+
+    50%{
+        opacity: 0%;
+    } 
+
+    75%{
+        opacity: 100%;
+    }
+
+    100%{
+        opacity: 100%;
+    }
 }
