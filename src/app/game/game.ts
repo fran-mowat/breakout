@@ -25,6 +25,14 @@ export class Game {
   private ballSpeedX = 5;
   private ballSpeedY = 5;
 
+  private bricks = [
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  ];
+
   private continue = false;
 
   constructor(private ngZone: NgZone){
@@ -63,6 +71,40 @@ export class Game {
     this.ctx.beginPath();
     this.ctx.arc(this.ballX, this.ballY, this.ballRadius, 0, 2 * Math.PI);
     this.ctx.fill();
+
+    const colours = ['#dd6d44', '#ddc444ff', '#58dd44ff', '#44ddaaff', '#44a2ddff'];
+
+    let offsetX; 
+    let offsetY = 0;
+
+    let brickCount = this.bricks[0].length; 
+    let padding = 60
+    let brickGapX = 0.1 * ((this.canvasWidth - padding) / brickCount); 
+    let brickWidth = 0.9 * ((this.canvasWidth - padding) / brickCount);
+
+    let rowCount = 2 * this.bricks.length; 
+    let brickGapY = 0.2 * (this.canvasHeight / rowCount);
+    let brickHeight = 0.8 * (this.canvasHeight / rowCount);
+
+    for (let i in this.bricks){
+      offsetX = 0;
+      this.ctx.fillStyle = colours[i];
+
+      for (let j in this.bricks[i]){
+        if (this.bricks[i][j]){
+          this.ctx.fillRect(
+            ((brickWidth + brickGapX) * offsetX) + (brickGapX / 2) + (padding / 2), 
+            ((brickHeight + brickGapY) * offsetY) + (padding / 2), 
+            brickWidth, 
+            brickHeight
+          );
+        }
+        
+        offsetX += 1;
+      }
+
+      offsetY += 1;
+    }
   }
 
   private moveBall = () => {
