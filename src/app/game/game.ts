@@ -22,7 +22,7 @@ export class Game {
   private ballRadius = 30;
   private ballX: number;
   private ballY = 60;
-  private ballSpeedX = 3; 
+  private ballSpeedX = 3;
   private ballSpeedY = 3;
 
   constructor(private ngZone: NgZone){
@@ -33,6 +33,10 @@ export class Game {
     this.padelY = this.canvasHeight - this.padelHeight;
 
     this.ballX = (this.canvasWidth / 2) - (this.ballRadius / 2);
+    
+    const ballDirection = Math.floor(Math.random() * 2);
+
+    this.ballSpeedX = ballDirection ? 3 : -3;
   }
 
   ngOnInit(){
