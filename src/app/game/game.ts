@@ -123,6 +123,9 @@ export class Game {
   private runGame = () => {
     document.removeEventListener('click', this.runGame);
 
+    const instructionText = document.querySelector('.instructionText') as HTMLElement;
+    instructionText.classList.add('hide');
+
     this.ballX = this.canvasWidth / 2;
     this.ballY = 60;
     
