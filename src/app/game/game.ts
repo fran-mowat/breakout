@@ -50,41 +50,7 @@ export class Game {
     document.addEventListener('keydown', this.movePadel);
     document.addEventListener('mousemove', this.movePadel);
 
-    window.addEventListener('resize', () => {
-      this.canvasWidth = window.innerWidth;
-      this.canvasHeight = window.innerHeight;
-
-      this.canvas.width = this.canvasWidth; 
-      this.canvas.height = this.canvasHeight;
-    });
-  }
-
-  private movePadel = (e: Event) => {
-    if (e instanceof KeyboardEvent){
-      // move padel right if not at right border
-      if ((e.key === 'ArrowRight') && (this.padelX + this.padelWidth < this.canvasWidth)){
-        this.padelX += this.padelSpeed;
-      }
-
-      // move padel left if not at left border
-      if ((e.key === 'ArrowLeft') && (this.padelX > 0)){
-        this.padelX += -this.padelSpeed;
-      }
-    }
-
-    // move padel to mouse position
-    else if (e instanceof MouseEvent){
-      this.padelX = e.clientX - (this.padelWidth / 2);
-    }
-  }
-
-  private gameLoop = () => {
-    this.moveBall();
-    this.drawElements();
-
-    if (this.continue){
-      requestAnimationFrame(this.gameLoop);
-    }
+    window.addEventListener('resize', this.checkWindowSize);
   }
 
   private drawElements = () => {
@@ -125,6 +91,34 @@ export class Game {
     }
   }
 
+  private movePadel = (e: Event) => {
+    if (e instanceof KeyboardEvent){
+      // move padel right if not at right border
+      if ((e.key === 'ArrowRight') && (this.padelX + this.padelWidth < this.canvasWidth)){
+        this.padelX += this.padelSpeed;
+      }
+
+      // move padel left if not at left border
+      if ((e.key === 'ArrowLeft') && (this.padelX > 0)){
+        this.padelX += -this.padelSpeed;
+      }
+    }
+
+    // move padel to mouse position
+    else if (e instanceof MouseEvent){
+      this.padelX = e.clientX - (this.padelWidth / 2);
+    }
+  }
+
+  private gameLoop = () => {
+    this.moveBall();
+    this.drawElements();
+
+    if (this.continue){
+      requestAnimationFrame(this.gameLoop);
+    }
+  }
+
   private runGame = () => {
     document.removeEventListener('click', this.runGame);
 
@@ -136,5 +130,13 @@ export class Game {
 
     this.continue = true;
     this.ngZone.runOutsideAngular(() => this.gameLoop());
+  }
+
+  private checkWindowSize = () => {
+    this.canvasWidth = window.innerWidth;
+    this.canvasHeight = window.innerHeight;
+
+    this.canvas.width = this.canvasWidth; 
+    this.canvas.height = this.canvasHeight;
   }
 }
