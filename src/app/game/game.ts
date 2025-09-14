@@ -93,26 +93,19 @@ export class Game {
 
   private movePadel = (e: Event) => {
     if (e instanceof KeyboardEvent){
-      // move padel right if not at right border
-      if ((e.key === 'ArrowRight') && (this.padelX + this.padelWidth < this.canvasWidth)){
+      if (e.key === 'ArrowRight'){
         this.padelX += this.padelSpeed;
+      } else if (e.key === 'ArrowLeft'){
+        this.padelX -= this.padelSpeed;
       }
-
-      // move padel left if not at left border
-      if ((e.key === 'ArrowLeft') && (this.padelX > 0)){
-        this.padelX += -this.padelSpeed;
-      }
+    } else if (e instanceof MouseEvent){
+      this.padelX = e.clientX - (this.padelWidth / 2);
     }
 
-    // move padel to mouse position
-    else if (e instanceof MouseEvent){
-      this.padelX = e.clientX - (this.padelWidth / 2);
-
-      if (this.padelX < 0){
-        this.padelX = 0;
-      } else if (this.padelX > this.canvasWidth - this.padelWidth){
-        this.padelX = this.canvasWidth - this.padelWidth;
-      }
+    if (this.padelX < 0){
+      this.padelX = 0;
+    } else if (this.padelX > this.canvasWidth - this.padelWidth){
+      this.padelX = this.canvasWidth - this.padelWidth;
     }
   }
 
