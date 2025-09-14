@@ -17,7 +17,7 @@ export class Game {
   private padelHeight = 30;
   private padelX: number;
   private padelY: number;
-  private padelSpeed = 5;
+  private padelSpeed = 10;
 
   private ballRadius = 30;
   private ballX: number;
@@ -61,12 +61,12 @@ export class Game {
   }
 
   private movePadel(speed: number){
-    // move padel right
+    // move padel right if not at right border
     if ((speed > 0) && (this.padelX + this.padelWidth < this.canvasWidth)){
       this.padelX += speed;
     }
 
-    // move padel left
+    // move padel left if not at left border
     if ((speed < 0) && (this.padelX > 0)){
       this.padelX += speed;
     }
@@ -83,12 +83,25 @@ export class Game {
     this.ballX += this.ballSpeedX;
     this.ballY += this.ballSpeedY;
 
-    if (this.ballX < this.ballRadius || this.ballX > (this.canvasWidth - this.ballRadius)){
+    // reverse horizontal direction if ball hits left or right wall
+    if ((this.ballX < this.ballRadius) || (this.ballX > (this.canvasWidth - this.ballRadius))){
       this.ballSpeedX = - this.ballSpeedX;
     }
 
-    if (this.ballY < this.ballRadius || this.ballY > (this.canvasHeight - this.ballRadius)){
+    // reverse vertical direction if ball hits top wall
+    if (this.ballY < this.ballRadius){
       this.ballSpeedY = - this.ballSpeedY;
+    }
+
+    // reverse vertical direction if ball hits top of padel
+    else if ((this.ballY > (this.padelY - this.ballRadius)) && (this.ballX > this.padelX) && (this.ballX < this.padelX + this.padelWidth)){
+      this.ballSpeedY = - this.ballSpeedY;
+    }
+
+    // stop movement if ball hits ground
+    else if (this.ballY > (this.canvasHeight - this.ballRadius)){
+      this.ballSpeedX = 0; 
+      this.ballSpeedY = 0;
     }
   }
 
