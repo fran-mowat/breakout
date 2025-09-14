@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, NgZone } from '@angular/core';
 
 @Component({
   selector: 'app-game',
@@ -17,12 +17,15 @@ export class Game {
   private padelHeight = 30;
   private padelX: number;
   private padelY: number;
+  private padelSpeed = 3
 
   private ballRadius = 30;
   private ballX: number;
   private ballY = 60;
+  private ballSpeedX = 3; 
+  private ballSpeedY = 3;
 
-  constructor(){
+  constructor(private ngZone: NgZone){
     this.canvasWidth = window.innerWidth;
     this.canvasHeight = window.innerHeight;
 
@@ -40,10 +43,32 @@ export class Game {
 
     this.ctx = this.canvas.getContext("2d")!;
 
+    this.ngZone.runOutsideAngular(() => this.gameLoop());
+
     this.drawElements();
   }
 
-  drawElements(){
+  private gameLoop = () => {
+    this.updateBall();
+    this.drawElements();
+
+    requestAnimationFrame(this.gameLoop);
+  }
+
+  private updateBall(){
+    this.ballX += this.ballSpeedX;
+    this.ballY += this.ballSpeedY;
+
+    if (this.ballX < this.ballRadius || this.ballX > (this.canvasWidth - this.ballRadius)){
+      this.ballSpeedX = - this.ballSpeedX;
+    }
+
+    if (this.ballY < this.ballRadius || this.ballY > (this.canvasHeight - this.ballRadius)){
+      this.ballSpeedY = - this.ballSpeedY;
+    }
+  }
+
+  private drawElements(){
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
     this.ctx.fillStyle = "#2222ff";
