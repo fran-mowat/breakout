@@ -61,7 +61,15 @@ export class Game {
   }
 
   private movePadel(speed: number){
-    this.padelX += speed;
+    // move padel right
+    if ((speed > 0) && (this.padelX + this.padelWidth < this.canvasWidth)){
+      this.padelX += speed;
+    }
+
+    // move padel left
+    if ((speed < 0) && (this.padelX > 0)){
+      this.padelX += speed;
+    }
   }
 
   private gameLoop = () => {
