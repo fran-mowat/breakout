@@ -81,7 +81,9 @@ export class Game {
 
     // reverse vertical direction if ball hits top of padel
     else if ((this.ballY > (this.padelY - this.ballRadius)) && (this.ballX > this.padelX) && (this.ballX < this.padelX + this.padelWidth)){
-      this.ballSpeedY = - this.ballSpeedY;
+      if (this.ballSpeedY > 0){
+        this.ballSpeedY = - this.ballSpeedY;
+      }
     }
 
     // stop movement if ball hits ground
