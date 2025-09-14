@@ -34,7 +34,7 @@ export class Game {
     this.padelX = (this.canvasWidth / 2) - (this.padelWidth / 2);
     this.padelY = this.canvasHeight - this.padelHeight;
 
-    this.ballX = (this.canvasWidth / 2) - (this.ballRadius / 2);
+    this.ballX = this.canvasWidth / 2;
     
     const ballDirection = Math.floor(Math.random() * 2);
     this.ballSpeedX = ballDirection ? 3 : -3;
@@ -124,25 +124,23 @@ export class Game {
     // stop movement if ball hits ground
     else if (this.ballY > (this.canvasHeight - this.ballRadius)){
       this.continue = false;
-      document.addEventListener('keydown', this.resetGame);
+      document.addEventListener('click', this.resetGame);
     }
   }
 
-  private resetGame = (e: KeyboardEvent) => {
-    if (e.key === ' '){
-      document.removeEventListener('keydown', this.resetGame);
+  private resetGame = () => {
+    document.removeEventListener('click', this.resetGame);
 
-      this.padelX = (this.canvasWidth / 2) - (this.padelWidth / 2);
-      this.padelY = this.canvasHeight - this.padelHeight;
+    this.padelX = (this.canvasWidth / 2) - (this.padelWidth / 2);
+    this.padelY = this.canvasHeight - this.padelHeight;
 
-      this.ballX = (this.canvasWidth / 2) - (this.ballRadius / 2);
-      this.ballY = 60;
-      
-      const ballDirection = Math.floor(Math.random() * 2);
-      this.ballSpeedX = ballDirection ? 3 : -3;
+    this.ballX = this.canvasWidth / 2;
+    this.ballY = 60;
+    
+    const ballDirection = Math.floor(Math.random() * 2);
+    this.ballSpeedX = ballDirection ? 3 : -3;
 
-      this.continue = true;
-      this.ngZone.runOutsideAngular(() => this.gameLoop());
-    }
+    this.continue = true;
+    this.ngZone.runOutsideAngular(() => this.gameLoop());
   }
 }
