@@ -1,4 +1,7 @@
-div{
+canvas{
+    overflow: hidden;
+    display: block;
+
     .padel{
         background-color: var(--red);
         height: 30px;
