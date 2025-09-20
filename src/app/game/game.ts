@@ -12,7 +12,7 @@ export class Game {
   private ctx!: CanvasRenderingContext2D;
 
   private padelWidth = 200;
-  private padelHeight = 20;
+  private padelHeight = 15;
   private padelX!: number;
   private padelY!: number;
   private padelSpeed = 15;
@@ -36,6 +36,8 @@ export class Game {
   private brickGapY!: number;
   private brickHeight!: number;
 
+  private menuBarHeight = 70;
+
   private continue = false;
   score = 0;
 
@@ -45,7 +47,7 @@ export class Game {
     this.canvas = document.querySelector('canvas') as HTMLCanvasElement;
     
     this.canvas.width = window.innerWidth;
-    this.canvas.height = window.innerHeight - 100;
+    this.canvas.height = window.innerHeight - this.menuBarHeight;
 
     this.padelX = (this.canvas.width / 2) - (this.padelWidth / 2);
     this.padelY = this.canvas.height - this.padelHeight;
