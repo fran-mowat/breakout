@@ -110,9 +110,9 @@ export class Game {
 
       for (let j in this.bricks[i]){
         brick = this.bricks[i][j];
-        this.detectCollision(brick);
         if (!brick.isHit){
           this.ctx.fillRect(brick.x, brick.y, this.brickWidth, this.brickHeight);
+          this.detectCollision(brick);
         }
       }
     }
@@ -127,8 +127,14 @@ export class Game {
 
     const touching = (distanceX ** 2 + distanceY ** 2) < (this.ballRadius ** 2);
 
-    if (touching){
+    if (touching) {
       brick.isHit = true;
+
+      if (Math.abs(distanceX) > Math.abs(distanceY)){
+        this.ballSpeedX *= -1;
+      } else {
+        this.ballSpeedY *= -1;
+      }
     }
   }
 
