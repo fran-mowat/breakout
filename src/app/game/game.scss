@@ -12,8 +12,7 @@ canvas{
     display: block;
 }
 
-#instructionText{
-    text-transform: uppercase;
+.text{
     font-size: 40px;
     position: fixed;
     top: calc(50vh - 50px);
@@ -21,15 +20,20 @@ canvas{
     width: 400px;
     text-align: center;
     z-index: 1;
+    animation: pulse 5s linear infinite;
+    text-transform: uppercase;
+}
+
+#start{
+    opacity: 100%;
+}
+
+#restart{
     opacity: 0%;
-    animation: pulse 5s linear infinite 5s;
+    animation-delay: 1s;
 }
 
-#instructionText.first{
-    animation-delay: 0s;
-}
-
-#instructionText.hide{
+.hide{
     display: none;
 }
 

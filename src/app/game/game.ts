@@ -41,9 +41,15 @@ export class Game {
   private continue = false;
   score = 0;
 
+  private startText!: HTMLElement;
+  private restartText!: HTMLElement;
+
   constructor(private ngZone: NgZone, private changeDetectorRef: ChangeDetectorRef){ }
 
   ngOnInit(){
+    this.startText = document.querySelector('#start') as HTMLElement;
+    this.restartText = document.querySelector('#restart') as HTMLElement;
+
     this.canvas = document.querySelector('canvas') as HTMLCanvasElement;
     
     this.canvas.width = window.innerWidth;
@@ -167,9 +173,7 @@ export class Game {
     else if (this.ballY > (this.canvas.height - this.ballRadius)){
       this.continue = false;
 
-      const instructionText = document.querySelector('#instructionText') as HTMLElement;
-      instructionText.innerHTML = 'Click to restart';
-      instructionText.classList.remove('hide');
+      this.restartText.classList.remove('hide');
 
       document.addEventListener('click', this.runGame);
     }
@@ -204,9 +208,9 @@ export class Game {
 
   private runGame = () => {
     document.removeEventListener('click', this.runGame);
-
-    const instructionText = document.querySelector('#instructionText') as HTMLElement;
-    instructionText.classList = 'hide';
+    
+    this.startText.classList.add('hide');
+    this.restartText.classList.add('hide');
 
     this.ballX = this.canvas.width / 2;
     this.ballY = ((this.brickHeight + this.brickGapY) * this.rowCount) + 100;
