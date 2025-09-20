@@ -14,13 +14,13 @@ export class Game {
   private canvasWidth: number; 
   private canvasHeight: number; 
 
-  private padelWidth = 300;
-  private padelHeight = 30;
+  private padelWidth = 200;
+  private padelHeight = 20;
   private padelX: number;
   private padelY: number;
   private padelSpeed = 15;
 
-  private ballRadius = 30;
+  private ballRadius = 20;
   private ballX!: number;
   private ballY!: number;
   private ballSpeedX = 5;
@@ -47,11 +47,11 @@ export class Game {
     this.padelX = (this.canvasWidth / 2) - (this.padelWidth / 2);
     this.padelY = this.canvasHeight - this.padelHeight;
 
-    this.brickGapX = 0.1 * ((this.canvasWidth - this.brickPadding) / this.columnCount); 
-    this.brickWidth = 0.9 * ((this.canvasWidth - this.brickPadding) / this.columnCount);
+    this.brickGapX = 0.05 * ((this.canvasWidth - this.brickPadding) / this.columnCount); 
+    this.brickWidth = 0.95 * ((this.canvasWidth - this.brickPadding) / this.columnCount);
 
-    this.brickGapY = 0.2 * (this.canvasHeight / (this.rowCount * 2));
-    this.brickHeight = 0.8 * (this.canvasHeight / (this.rowCount * 2));
+    this.brickGapY = 0.2 * (this.canvasHeight / (this.rowCount * 4));
+    this.brickHeight = 0.8 * (this.canvasHeight / (this.rowCount * 4));
 
     this.initialiseBricks();
   }
@@ -205,7 +205,7 @@ export class Game {
     instructionText.classList = 'hide';
 
     this.ballX = this.canvasWidth / 2;
-    this.ballY = 60;
+    this.ballY = ((this.brickHeight + this.brickGapY) * this.rowCount) + 100;
     
     const ballDirection = Math.floor(Math.random() * 2);
     this.ballSpeedX = ballDirection ? 3 : -3;
