@@ -1,4 +1,5 @@
 import { Component, NgZone } from '@angular/core';
+import { Brick } from '../types/brick';
 
 @Component({
   selector: 'app-game',
@@ -25,18 +26,12 @@ export class Game {
   private ballSpeedX = 5;
   private ballSpeedY = 5;
 
-  private bricks = [
-    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
-  ];
-
+  private bricks: Brick[][] = [];
+  
   private brickColours = ['#dd6d44', '#ddc444ff', '#58dd44ff', '#44ddaaff', '#44a2ddff'];
   private brickPadding = 60;
-  private columnCount = this.bricks[0].length; 
-  private rowCount = 2 * this.bricks.length;
+  private columnCount = 10;  
+  private rowCount = 5;
   
   private brickGapX; 
   private brickWidth;
@@ -55,8 +50,10 @@ export class Game {
     this.brickGapX = 0.1 * ((this.canvasWidth - this.brickPadding) / this.columnCount); 
     this.brickWidth = 0.9 * ((this.canvasWidth - this.brickPadding) / this.columnCount);
 
-    this.brickGapY = 0.2 * (this.canvasHeight / this.rowCount);
-    this.brickHeight = 0.8 * (this.canvasHeight / this.rowCount);
+    this.brickGapY = 0.2 * (this.canvasHeight / (this.rowCount * 2));
+    this.brickHeight = 0.8 * (this.canvasHeight / (this.rowCount * 2));
+
+    this.initialiseBricks();
   }
 
   ngOnInit(){
@@ -77,6 +74,24 @@ export class Game {
     window.addEventListener('resize', this.checkWindowSize);
   }
 
+  private initialiseBricks = () => {
+    for (let i = 0; i < 5; i++){
+      let brickRow: Brick[] = []; 
+
+      for (let j = 0; j < 10; j++){
+        let brick: Brick = {
+          isHit: false, 
+          x: ((this.brickWidth + this.brickGapX) * j) + (this.brickGapX / 2) + (this.brickPadding / 2), 
+          y: ((this.brickHeight + this.brickGapY) * i) + (this.brickPadding / 2)
+        };
+
+        brickRow.push(brick);
+      }
+
+      this.bricks.push(brickRow);
+    }
+  };
+
   private drawElements = () => {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
@@ -87,28 +102,18 @@ export class Game {
     this.ctx.beginPath();
     this.ctx.arc(this.ballX, this.ballY, this.ballRadius, 0, 2 * Math.PI);
     this.ctx.fill();
-
-    let offsetX; 
-    let offsetY = 0;
+    
+    let brick: Brick;
 
     for (let i in this.bricks){
-      offsetX = 0;
       this.ctx.fillStyle = this.brickColours[i];
 
       for (let j in this.bricks[i]){
-        if (this.bricks[i][j]){
-          this.ctx.fillRect(
-            ((this.brickWidth + this.brickGapX) * offsetX) + (this.brickGapX / 2) + (this.brickPadding / 2), 
-            ((this.brickHeight + this.brickGapY) * offsetY) + (this.brickPadding / 2), 
-            this.brickWidth, 
-            this.brickHeight
-          );
+        brick = this.bricks[i][j];
+        if (!brick.isHit){
+          this.ctx.fillRect(brick.x, brick.y, this.brickWidth, this.brickHeight);
         }
-        
-        offsetX += 1;
       }
-
-      offsetY += 1;
     }
   }
 
