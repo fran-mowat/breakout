@@ -128,10 +128,10 @@ export class Game {
     const closestX = Math.max(brick.x, Math.min(this.ballX, brick.x + this.brickWidth));
     const closestY = Math.max(brick.y, Math.min(this.ballY, brick.y + this.brickHeight));
 
-    const distanceX = this.ballX - closestX; 
-    const distanceY = this.ballY - closestY; 
+    const distanceX = this.ballX - closestX;
+    const distanceY = this.ballY - closestY;
 
-    const touching = (distanceX ** 2 + distanceY ** 2) < (this.ballRadius ** 2);
+    const touching = ((distanceX ** 2) + (distanceY ** 2)) < (this.ballRadius ** 2);
 
     if (touching) {
       brick.isHit = true;
@@ -141,7 +141,7 @@ export class Game {
       if (Math.abs(distanceX) > Math.abs(distanceY)){
         this.ballSpeedX *= -1;
       } else {
-        this.ballSpeedY *= -1;
+        this.ballSpeedY = Math.abs(this.ballSpeedY);
       }
     }
   }
