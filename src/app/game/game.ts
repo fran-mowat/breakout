@@ -110,10 +110,25 @@ export class Game {
 
       for (let j in this.bricks[i]){
         brick = this.bricks[i][j];
+        this.detectCollision(brick);
         if (!brick.isHit){
           this.ctx.fillRect(brick.x, brick.y, this.brickWidth, this.brickHeight);
         }
       }
+    }
+  }
+
+  private detectCollision = (brick: Brick) => {
+    const closestX = Math.max(brick.x, Math.min(this.ballX, brick.x + this.brickWidth));
+    const closestY = Math.max(brick.y, Math.min(this.ballY, brick.y + this.brickHeight));
+
+    const distanceX = this.ballX - closestX; 
+    const distanceY = this.ballY - closestY; 
+
+    const touching = (distanceX ** 2 + distanceY ** 2) < (this.ballRadius ** 2);
+
+    if (touching){
+      brick.isHit = true;
     }
   }
 
