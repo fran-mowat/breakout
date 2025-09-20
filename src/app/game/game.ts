@@ -98,6 +98,10 @@ export class Game {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
     this.ctx.fillStyle = "#4e44dd";
+    if (this.padelWidth > 100) {
+      this.padelWidth -= 0.015;
+    }
+    
     this.ctx.fillRect(this.padelX, this.padelY, this.padelWidth, this.padelHeight);
     
     this.ctx.fillStyle = "#dd4444";
@@ -143,8 +147,8 @@ export class Game {
   }
 
   private moveBall = () => {
-    this.ballX += this.ballSpeedX;
-    this.ballY += this.ballSpeedY;
+    this.ballX += (this.ballSpeedX);
+    this.ballY += (this.ballSpeedY);
 
     // reverse horizontal direction if ball hits left or right wall
     if ((this.ballX < this.ballRadius) || (this.ballX > (this.canvasWidth - this.ballRadius))){
