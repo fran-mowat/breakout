@@ -1,22 +1,21 @@
-canvas{
-    overflow: hidden;
-    display: block;
-}
-
-.text{
-    font-family: 'Courier New', Courier, monospace;
-    position: fixed;
+.menu-bar{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
     font-size: 22px;
+    border-bottom: 1px solid black;
+    margin: 0 20px;
 }
 
-#score{
-    top: 15px;
-    left: 30px;
+canvas{
+    display: block;
 }
 
 #instructionText{
     text-transform: uppercase;
     font-size: 40px;
+    position: fixed;
     top: calc(50vh - 50px);
     left: calc(50vw - 200px);
     width: 400px;

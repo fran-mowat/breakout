@@ -10,14 +10,11 @@ import { Brick } from '../types/brick';
 export class Game {
   private canvas!: HTMLCanvasElement;
   private ctx!: CanvasRenderingContext2D;
-  
-  private canvasWidth: number; 
-  private canvasHeight: number; 
 
   private padelWidth = 200;
   private padelHeight = 20;
-  private padelX: number;
-  private padelY: number;
+  private padelX!: number;
+  private padelY!: number;
   private padelSpeed = 15;
 
   private ballRadius = 20;
@@ -30,39 +27,36 @@ export class Game {
   
   private brickColours = ['#dd6d44', '#ddc444', '#58dd44', '#44ddaa', '#44a2dd'];
   private brickPaddingX = 60;
-  private brickPaddingY = 100;
+  private brickPaddingY = 20;
   private columnCount = 10;  
   private rowCount = 5;
   
-  private brickGapX; 
-  private brickWidth;
-  private brickGapY;
-  private brickHeight;
+  private brickGapX!: number; 
+  private brickWidth!: number;
+  private brickGapY!: number;
+  private brickHeight!: number;
 
   private continue = false;
   score = 0;
 
-  constructor(private ngZone: NgZone, private changeDetectorRef: ChangeDetectorRef){
-    this.canvasWidth = window.innerWidth;
-    this.canvasHeight = window.innerHeight;
-
-    this.padelX = (this.canvasWidth / 2) - (this.padelWidth / 2);
-    this.padelY = this.canvasHeight - this.padelHeight;
-
-    this.brickGapX = 0.05 * ((this.canvasWidth - this.brickPaddingX) / this.columnCount); 
-    this.brickWidth = 0.95 * ((this.canvasWidth - this.brickPaddingX) / this.columnCount);
-
-    this.brickGapY = 0.2 * (this.canvasHeight / (this.rowCount * 4));
-    this.brickHeight = 0.8 * (this.canvasHeight / (this.rowCount * 4));
-
-    this.initialiseBricks();
-  }
+  constructor(private ngZone: NgZone, private changeDetectorRef: ChangeDetectorRef){ }
 
   ngOnInit(){
     this.canvas = document.querySelector('canvas') as HTMLCanvasElement;
     
-    this.canvas.width = this.canvasWidth;
-    this.canvas.height = this.canvasHeight;
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight - 100;
+
+    this.padelX = (this.canvas.width / 2) - (this.padelWidth / 2);
+    this.padelY = this.canvas.height - this.padelHeight;
+
+    this.brickGapX = 0.05 * ((this.canvas.width - this.brickPaddingX) / this.columnCount); 
+    this.brickWidth = 0.95 * ((this.canvas.width - this.brickPaddingX) / this.columnCount);
+
+    this.brickGapY = 0.2 * (this.canvas.height / (this.rowCount * 4));
+    this.brickHeight = 0.8 * (this.canvas.height / (this.rowCount * 4));
+
+    this.initialiseBricks();
 
     this.ctx = this.canvas.getContext("2d")!;
 
@@ -151,7 +145,7 @@ export class Game {
     this.ballY += (this.ballSpeedY);
 
     // reverse horizontal direction if ball hits left or right wall
-    if ((this.ballX < this.ballRadius) || (this.ballX > (this.canvasWidth - this.ballRadius))){
+    if ((this.ballX < this.ballRadius) || (this.ballX > (this.canvas.width - this.ballRadius))){
       this.ballSpeedX *= -1;
     }
 
@@ -168,7 +162,7 @@ export class Game {
     }
 
     // stop movement if ball hits ground
-    else if (this.ballY > (this.canvasHeight - this.ballRadius)){
+    else if (this.ballY > (this.canvas.height - this.ballRadius)){
       this.continue = false;
 
       const instructionText = document.querySelector('#instructionText') as HTMLElement;
@@ -192,8 +186,8 @@ export class Game {
 
     if (this.padelX < 0){
       this.padelX = 0;
-    } else if (this.padelX > this.canvasWidth - this.padelWidth){
-      this.padelX = this.canvasWidth - this.padelWidth;
+    } else if (this.padelX > this.canvas.width - this.padelWidth){
+      this.padelX = this.canvas.width - this.padelWidth;
     }
   }
 
@@ -210,10 +204,9 @@ export class Game {
     document.removeEventListener('click', this.runGame);
 
     const instructionText = document.querySelector('#instructionText') as HTMLElement;
-    instructionText.classList.remove('first');
-    instructionText.classList.add('hide');
+    instructionText.classList = 'hide';
 
-    this.ballX = this.canvasWidth / 2;
+    this.ballX = this.canvas.width / 2;
     this.ballY = ((this.brickHeight + this.brickGapY) * this.rowCount) + 100;
     
     const ballDirection = Math.floor(Math.random() * 2);
@@ -224,10 +217,7 @@ export class Game {
   }
 
   private checkWindowSize = () => {
-    this.canvasWidth = window.innerWidth;
-    this.canvasHeight = window.innerHeight;
-
-    this.canvas.width = this.canvasWidth; 
-    this.canvas.height = this.canvasHeight;
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight;
   }
 }
