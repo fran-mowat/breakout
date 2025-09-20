@@ -28,7 +28,7 @@ export class Game {
 
   private bricks: Brick[][] = [];
   
-  private brickColours = ['#dd6d44', '#ddc444ff', '#58dd44ff', '#44ddaaff', '#44a2ddff'];
+  private brickColours = ['#dd6d44', '#ddc444', '#58dd44', '#44ddaa', '#44a2dd'];
   private brickPaddingX = 60;
   private brickPaddingY = 100;
   private columnCount = 10;  
@@ -97,10 +97,10 @@ export class Game {
   private drawElements = () => {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
-    this.ctx.fillStyle = "#2222ff";
+    this.ctx.fillStyle = "#4e44dd";
     this.ctx.fillRect(this.padelX, this.padelY, this.padelWidth, this.padelHeight);
     
-    this.ctx.fillStyle = "#ff2222";
+    this.ctx.fillStyle = "#dd4444";
     this.ctx.beginPath();
     this.ctx.arc(this.ballX, this.ballY, this.ballRadius, 0, 2 * Math.PI);
     this.ctx.fill();
