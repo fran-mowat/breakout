@@ -144,18 +144,18 @@ export class Game {
 
     // reverse horizontal direction if ball hits left or right wall
     if ((this.ballX < this.ballRadius) || (this.ballX > (this.canvasWidth - this.ballRadius))){
-      this.ballSpeedX = - this.ballSpeedX;
+      this.ballSpeedX *= -1;
     }
 
     // reverse vertical direction if ball hits top wall
     if (this.ballY < this.ballRadius){
-      this.ballSpeedY = - this.ballSpeedY;
+      this.ballSpeedY *= -1;
     }
 
     // reverse vertical direction if ball hits top of padel
     else if ((this.ballY > (this.padelY - this.ballRadius)) && (this.ballX > this.padelX) && (this.ballX < this.padelX + this.padelWidth)){
       if (this.ballSpeedY > 0){
-        this.ballSpeedY = - this.ballSpeedY;
+        this.ballSpeedY *= -1;
       }
     }
 
