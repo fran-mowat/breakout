@@ -75,10 +75,10 @@ export class Game {
   }
 
   private initialiseBricks = () => {
-    for (let i = 0; i < 5; i++){
+    for (let i = 0; i < this.rowCount; i++){
       let brickRow: Brick[] = []; 
 
-      for (let j = 0; j < 10; j++){
+      for (let j = 0; j < this.columnCount; j++){
         let brick: Brick = {
           isHit: false, 
           x: ((this.brickWidth + this.brickGapX) * j) + (this.brickGapX / 2) + (this.brickPadding / 2), 
