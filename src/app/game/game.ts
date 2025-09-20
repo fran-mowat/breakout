@@ -1,4 +1,4 @@
-import { Component, NgZone } from '@angular/core';
+import { ChangeDetectorRef, Component, NgZone } from '@angular/core';
 import { Brick } from '../types/brick';
 
 @Component({
@@ -29,7 +29,8 @@ export class Game {
   private bricks: Brick[][] = [];
   
   private brickColours = ['#dd6d44', '#ddc444ff', '#58dd44ff', '#44ddaaff', '#44a2ddff'];
-  private brickPadding = 60;
+  private brickPaddingX = 60;
+  private brickPaddingY = 100;
   private columnCount = 10;  
   private rowCount = 5;
   
@@ -39,16 +40,17 @@ export class Game {
   private brickHeight;
 
   private continue = false;
+  score = 0;
 
-  constructor(private ngZone: NgZone){
+  constructor(private ngZone: NgZone, private changeDetectorRef: ChangeDetectorRef){
     this.canvasWidth = window.innerWidth;
     this.canvasHeight = window.innerHeight;
 
     this.padelX = (this.canvasWidth / 2) - (this.padelWidth / 2);
     this.padelY = this.canvasHeight - this.padelHeight;
 
-    this.brickGapX = 0.05 * ((this.canvasWidth - this.brickPadding) / this.columnCount); 
-    this.brickWidth = 0.95 * ((this.canvasWidth - this.brickPadding) / this.columnCount);
+    this.brickGapX = 0.05 * ((this.canvasWidth - this.brickPaddingX) / this.columnCount); 
+    this.brickWidth = 0.95 * ((this.canvasWidth - this.brickPaddingX) / this.columnCount);
 
     this.brickGapY = 0.2 * (this.canvasHeight / (this.rowCount * 4));
     this.brickHeight = 0.8 * (this.canvasHeight / (this.rowCount * 4));
@@ -81,8 +83,8 @@ export class Game {
       for (let j = 0; j < this.columnCount; j++){
         let brick: Brick = {
           isHit: false, 
-          x: ((this.brickWidth + this.brickGapX) * j) + (this.brickGapX / 2) + (this.brickPadding / 2), 
-          y: ((this.brickHeight + this.brickGapY) * i) + (this.brickPadding / 2)
+          x: ((this.brickWidth + this.brickGapX) * j) + (this.brickGapX / 2) + (this.brickPaddingX / 2), 
+          y: ((this.brickHeight + this.brickGapY) * i) + (this.brickPaddingY / 2)
         };
 
         brickRow.push(brick);
@@ -129,6 +131,8 @@ export class Game {
 
     if (touching) {
       brick.isHit = true;
+      this.score += 1; 
+      this.changeDetectorRef.detectChanges();
 
       if (Math.abs(distanceX) > Math.abs(distanceY)){
         this.ballSpeedX *= -1;
@@ -202,7 +206,8 @@ export class Game {
     document.removeEventListener('click', this.runGame);
 
     const instructionText = document.querySelector('#instructionText') as HTMLElement;
-    instructionText.classList = 'hide';
+    instructionText.classList.remove('first');
+    instructionText.classList.add('hide');
 
     this.ballX = this.canvasWidth / 2;
     this.ballY = ((this.brickHeight + this.brickGapY) * this.rowCount) + 100;
