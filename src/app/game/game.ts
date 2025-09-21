@@ -154,8 +154,8 @@ export class Game {
   }
 
   private moveBall = () => {
-    this.ballX += (this.ballSpeedX);
-    this.ballY += (this.ballSpeedY);
+    this.ballX += this.ballSpeedX;
+    this.ballY += this.ballSpeedY;
 
     // reverse horizontal direction if ball hits left or right wall
     if ((this.ballX < this.ballRadius) || (this.ballX > (this.canvas.width - this.ballRadius))){
@@ -169,9 +169,7 @@ export class Game {
 
     // reverse vertical direction if ball hits top of padel
     else if ((this.ballY > (this.padelY - this.ballRadius)) && (this.ballX > this.padelX) && (this.ballX < this.padelX + this.padelWidth)){
-      if (this.ballSpeedY > 0){
-        this.ballSpeedY *= -1;
-      }
+      this.ballSpeedY = - Math.abs(this.ballSpeedY);
     }
 
     // stop movement if ball hits ground
@@ -228,7 +226,7 @@ export class Game {
     this.ballY = ((this.brickHeight + this.brickGapY) * this.rowCount) + 100;
     
     const ballDirection = Math.floor(Math.random() * 2);
-    this.ballSpeedX = ballDirection ? 3 : -3;
+    this.ballSpeedX = ballDirection ? this.ballSpeedX : -this.ballSpeedX;
 
     this.padelWidth = 200;
 
