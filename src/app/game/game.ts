@@ -146,9 +146,18 @@ export class Game {
       this.changeDetectorRef.detectChanges();
 
       if (Math.abs(distanceX) > Math.abs(distanceY)){
-        this.ballSpeedX *= -1;
-      } else {
-        this.ballSpeedY = Math.abs(this.ballSpeedY);
+        if (this.ballX > brick.x){
+          this.ballSpeedX = Math.abs(this.ballSpeedX);
+        } else if (this.ballX < brick.x){
+          this.ballSpeedX = - Math.abs(this.ballSpeedX);
+        }
+
+      } else if (Math.abs(distanceX) < Math.abs(distanceY)) {
+        if (this.ballY > brick.y){
+          this.ballSpeedY = Math.abs(this.ballSpeedY);
+        } else if (this.ballY < brick.y){
+          this.ballSpeedY = - Math.abs(this.ballSpeedY);
+        }
       }
     }
   }
