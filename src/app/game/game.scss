@@ -20,21 +20,35 @@ canvas{
     width: 400px;
     text-align: center;
     z-index: 1;
-    animation: pulse 5s linear infinite;
     text-transform: uppercase;
 }
 
 #start{
     opacity: 100%;
+    animation: pulse 5s linear infinite;
 }
 
 #restart{
-    opacity: 0%;
-    animation-delay: 1s;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+
+    div:first-of-type{
+        text-transform: capitalize;
+        animation: none;
+    }
+
+    div:last-of-type{
+        animation: pulse 3s linear infinite 3s;
+        opacity: 0%;
+        font-size: 30px;
+    }
 }
 
 .hide{
-    display: none;
+    display: none !important;
 }
 
 @keyframes pulse {
