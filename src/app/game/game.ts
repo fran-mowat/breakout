@@ -45,9 +45,14 @@ export class Game {
   private startText!: HTMLElement;
   private restartText!: HTMLElement;
 
+  private darkMode = true; 
+  modeSvg = 'dark-mode.svg';
+
   constructor(private ngZone: NgZone, private changeDetectorRef: ChangeDetectorRef){ }
 
   ngOnInit(){
+    this.toggleMode();
+    
     this.startText = document.querySelector('#start') as HTMLElement;
     this.restartText = document.querySelector('#restart') as HTMLElement;
 
@@ -79,6 +84,9 @@ export class Game {
     document.addEventListener('mousemove', this.movePadel);
 
     window.addEventListener('resize', this.checkWindowSize);
+
+    const toggleModeButton = document.querySelector('#toggle-mode') as HTMLElement;
+    toggleModeButton.addEventListener('click', this.toggleMode);
   }
 
   private initialiseBricks = () => {
@@ -265,5 +273,24 @@ export class Game {
     } else {
       return -random;
     }
+  }
+
+  private toggleMode = () => {
+    this.darkMode = !this.darkMode; 
+    const gameComponent = document.querySelector('app-game') as HTMLElement;
+
+    if (this.darkMode){
+      this.modeSvg = 'light-mode.svg';
+
+      gameComponent.style.setProperty('--base', '#333');
+      gameComponent.style.setProperty('--highlight', '#fff');
+    } else {
+      this.modeSvg = 'dark-mode.svg';
+
+      gameComponent.style.setProperty('--base', '#fff');
+      gameComponent.style.setProperty('--highlight', '#333');
+    }
+
+    this.changeDetectorRef.detectChanges();
   }
 }

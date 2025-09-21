@@ -6,4 +6,6 @@ app-game{
     height: 100vh;
     overflow: hidden;
     font-family: 'Courier New', Courier, monospace;
+    background-color: var(--base);
+    color: var(--highlight);
 }
