@@ -40,7 +40,7 @@ export class Game {
 
   private continue = false;
   score = 0;
-  highScore = 0;
+  highScore!: number;
 
   private startText!: HTMLElement;
   private restartText!: HTMLElement;
@@ -50,6 +50,8 @@ export class Game {
   ngOnInit(){
     this.startText = document.querySelector('#start') as HTMLElement;
     this.restartText = document.querySelector('#restart') as HTMLElement;
+
+    this.highScore = Number(localStorage.getItem("highScore")) ?? 0;
 
     this.canvas = document.querySelector('canvas') as HTMLCanvasElement;
     
@@ -177,6 +179,7 @@ export class Game {
       this.continue = false;
 
       this.highScore = Math.max(this.score, this.highScore);
+      localStorage.setItem("highScore", this.highScore.toString());
       this.changeDetectorRef.detectChanges();
 
       this.restartText.classList.remove('hide');
