@@ -149,14 +149,14 @@ export class Game {
         if (this.ballX > brick.x){
           this.ballSpeedX = Math.abs(this.ballSpeedX);
         } else if (this.ballX < brick.x){
-          this.ballSpeedX = - Math.abs(this.ballSpeedX);
+          this.ballSpeedX = -Math.abs(this.ballSpeedX);
         }
 
       } else if (Math.abs(distanceX) < Math.abs(distanceY)) {
         if (this.ballY > brick.y){
           this.ballSpeedY = Math.abs(this.ballSpeedY);
         } else if (this.ballY < brick.y){
-          this.ballSpeedY = - Math.abs(this.ballSpeedY);
+          this.ballSpeedY = -Math.abs(this.ballSpeedY);
         }
       }
     }
@@ -167,18 +167,22 @@ export class Game {
     this.ballY += this.ballSpeedY;
 
     // reverse horizontal direction if ball hits left or right wall
-    if ((this.ballX < this.ballRadius) || (this.ballX > (this.canvas.width - this.ballRadius))){
-      this.ballSpeedX *= -1;
+    if (this.ballX < this.ballRadius){
+      this.ballSpeedX = Math.abs(this.ballSpeedX);
+    }
+
+    if (this.ballX > (this.canvas.width - this.ballRadius)){
+      this.ballSpeedX = -Math.abs(this.ballSpeedX);
     }
 
     // reverse vertical direction if ball hits top wall
     if (this.ballY < this.ballRadius){
-      this.ballSpeedY *= -1;
+      this.ballSpeedY = Math.abs(this.ballSpeedY);
     }
 
     // reverse vertical direction if ball hits top of padel
     else if ((this.ballY > (this.padelY - this.ballRadius)) && (this.ballX > this.padelX) && (this.ballX < this.padelX + this.padelWidth)){
-      this.ballSpeedY = - Math.abs(this.ballSpeedY);
+      this.ballSpeedY = this.randomiseBallSpeed(-1);
     }
 
     // stop movement if ball hits ground
@@ -248,5 +252,16 @@ export class Game {
   private checkWindowSize = () => {
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight;
+  }
+
+  private randomiseBallSpeed = (direction: number) => {
+    //returns a pseudorandom number between 3 and 7 (inclusive)
+    let random = (Math.random() * 4) + 3;
+
+    if (direction > 0){
+      return random;
+    } else {
+      return -random;
+    }
   }
 }
