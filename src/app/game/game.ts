@@ -52,7 +52,7 @@ export class Game {
 
   ngOnInit(){
     this.toggleMode();
-    
+
     this.startText = document.querySelector('#start') as HTMLElement;
     this.restartText = document.querySelector('#restart') as HTMLElement;
 
@@ -60,18 +60,7 @@ export class Game {
 
     this.canvas = document.querySelector('canvas') as HTMLCanvasElement;
     
-    this.canvas.width = window.innerWidth;
-    this.canvas.height = window.innerHeight - this.menuBarHeight;
-
-    this.padelX = (this.canvas.width / 2) - (this.padelWidth / 2);
-    this.padelY = this.canvas.height - this.padelHeight;
-
-    this.brickGapX = 0.05 * ((this.canvas.width - this.brickPaddingX) / this.columnCount); 
-    this.brickWidth = 0.95 * ((this.canvas.width - this.brickPaddingX) / this.columnCount);
-
-    this.brickGapY = 0.2 * (this.canvas.height / (this.rowCount * 4));
-    this.brickHeight = 0.8 * (this.canvas.height / (this.rowCount * 4));
-
+    this.calculateObjectDimensions();
     this.initialiseBricks();
 
     this.ctx = this.canvas.getContext("2d")!;
@@ -89,24 +78,50 @@ export class Game {
     toggleModeButton.addEventListener('click', this.toggleMode);
   }
 
+  private calculateObjectDimensions = () => {
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight - this.menuBarHeight;
+
+    this.padelX = (this.canvas.width / 2) - (this.padelWidth / 2);
+    this.padelY = this.canvas.height - this.padelHeight;
+
+    this.brickGapX = 0.05 * ((this.canvas.width - this.brickPaddingX) / this.columnCount); 
+    this.brickWidth = 0.95 * ((this.canvas.width - this.brickPaddingX) / this.columnCount);
+
+    this.brickGapY = 0.2 * (this.canvas.height / (this.rowCount * 4));
+    this.brickHeight = 0.8 * (this.canvas.height / (this.rowCount * 4));
+  }
+
   private initialiseBricks = () => {
-    this.bricks = []; 
+    let newBricks: Brick[][] = [];
 
     for (let i = 0; i < this.rowCount; i++){
       let brickRow: Brick[] = []; 
 
       for (let j = 0; j < this.columnCount; j++){
-        let brick: Brick = {
-          isHit: false, 
-          x: ((this.brickWidth + this.brickGapX) * j) + (this.brickGapX / 2) + (this.brickPaddingX / 2), 
-          y: ((this.brickHeight + this.brickGapY) * i) + (this.brickPaddingY / 2)
-        };
+        let brick: Brick; 
+
+        if (this.bricks.length && this.bricks[i][j].isHit){
+          brick = {
+            isHit: true, 
+            x: ((this.brickWidth + this.brickGapX) * j) + (this.brickGapX / 2) + (this.brickPaddingX / 2), 
+            y: ((this.brickHeight + this.brickGapY) * i) + (this.brickPaddingY / 2)
+          };
+        } else {
+          brick = {
+            isHit: false,
+            x: ((this.brickWidth + this.brickGapX) * j) + (this.brickGapX / 2) + (this.brickPaddingX / 2), 
+            y: ((this.brickHeight + this.brickGapY) * i) + (this.brickPaddingY / 2)
+          };
+        }
 
         brickRow.push(brick);
       }
 
-      this.bricks.push(brickRow);
+      newBricks.push(brickRow);
     }
+
+    this.bricks = newBricks;
   };
 
   private drawElements = () => {
@@ -260,12 +275,15 @@ export class Game {
   }
 
   private checkWindowSize = () => {
-    this.canvas.width = window.innerWidth;
-    this.canvas.height = window.innerHeight;
+    this.calculateObjectDimensions();
+
+    this.initialiseBricks();
+
+    this.drawElements();
   }
 
   private randomiseBallSpeed = (direction: number) => {
-    //returns a pseudorandom number between 3 and 7 (inclusive)
+    // returns a pseudorandom number between 3 and 7 (inclusive)
     let random = (Math.random() * 4) + 3;
 
     if (direction > 0){
