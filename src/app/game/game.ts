@@ -79,6 +79,8 @@ export class Game {
   }
 
   private initialiseBricks = () => {
+    this.bricks = []; 
+
     for (let i = 0; i < this.rowCount; i++){
       let brickRow: Brick[] = []; 
 
@@ -218,7 +220,11 @@ export class Game {
     const ballDirection = Math.floor(Math.random() * 2);
     this.ballSpeedX = ballDirection ? 3 : -3;
 
+    this.padelWidth = 200;
+
     this.continue = true;
+
+    this.initialiseBricks();
     this.ngZone.runOutsideAngular(() => this.gameLoop());
   }
 
