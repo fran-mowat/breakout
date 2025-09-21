@@ -226,27 +226,29 @@ export class Game {
     }
   }
 
-  private runGame = () => {
-    document.removeEventListener('click', this.runGame);
-    
-    this.score = 0; 
-    this.changeDetectorRef.detectChanges();
+  private runGame = (e: MouseEvent) => {
+    if (e.clientY > this.menuBarHeight){
+      document.removeEventListener('click', this.runGame);
+      
+      this.score = 0; 
+      this.changeDetectorRef.detectChanges();
 
-    this.startText.classList.add('hide');
-    this.restartText.classList.add('hide');
+      this.startText.classList.add('hide');
+      this.restartText.classList.add('hide');
 
-    this.ballX = this.canvas.width / 2;
-    this.ballY = ((this.brickHeight + this.brickGapY) * this.rowCount) + 100;
-    
-    const ballDirection = Math.floor(Math.random() * 2);
-    this.ballSpeedX = ballDirection ? this.ballSpeedX : -this.ballSpeedX;
+      this.ballX = this.canvas.width / 2;
+      this.ballY = ((this.brickHeight + this.brickGapY) * this.rowCount) + 100;
+      
+      const ballDirection = Math.floor(Math.random() * 2);
+      this.ballSpeedX = ballDirection ? this.ballSpeedX : -this.ballSpeedX;
 
-    this.padelWidth = 200;
+      this.padelWidth = 200;
 
-    this.continue = true;
+      this.continue = true;
 
-    this.initialiseBricks();
-    this.ngZone.runOutsideAngular(() => this.gameLoop());
+      this.initialiseBricks();
+      this.ngZone.runOutsideAngular(() => this.gameLoop());
+    }
   }
 
   private checkWindowSize = () => {
