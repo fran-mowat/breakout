@@ -40,6 +40,7 @@ export class Game {
 
   private continue = false;
   score = 0;
+  highScore = 0;
 
   private startText!: HTMLElement;
   private restartText!: HTMLElement;
@@ -175,6 +176,9 @@ export class Game {
     else if (this.ballY > (this.canvas.height - this.ballRadius)){
       this.continue = false;
 
+      this.highScore = Math.max(this.score, this.highScore);
+      this.changeDetectorRef.detectChanges();
+
       this.restartText.classList.remove('hide');
 
       document.addEventListener('click', this.runGame);
@@ -211,6 +215,9 @@ export class Game {
   private runGame = () => {
     document.removeEventListener('click', this.runGame);
     
+    this.score = 0; 
+    this.changeDetectorRef.detectChanges();
+
     this.startText.classList.add('hide');
     this.restartText.classList.add('hide');
 
