@@ -269,6 +269,7 @@ export class Game {
 
       this.continue = true;
 
+      this.bricks = [];
       this.initialiseBricks();
       this.ngZone.runOutsideAngular(() => this.gameLoop());
     }
