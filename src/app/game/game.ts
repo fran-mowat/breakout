@@ -17,7 +17,7 @@ export class Game {
   private padelY!: number;
   private padelSpeed = 15;
 
-  private ballRadius = 20;
+  private ballRadius!: number;
   private ballX!: number;
   private ballY!: number;
   private ballSpeedX = 5;
@@ -81,6 +81,8 @@ export class Game {
   private calculateObjectDimensions = () => {
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight - this.menuBarHeight;
+
+    this.ballRadius = this.canvas.width > 600 ? 20 : 15;
 
     this.padelWidth = Math.max(0.15 * this.canvas.width, 75);
 
