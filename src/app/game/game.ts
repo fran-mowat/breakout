@@ -11,7 +11,7 @@ export class Game {
   private canvas!: HTMLCanvasElement;
   private ctx!: CanvasRenderingContext2D;
 
-  private padelWidth = 200;
+  private padelWidth!: number;
   private padelHeight = 15;
   private padelX!: number;
   private padelY!: number;
@@ -82,6 +82,8 @@ export class Game {
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight - this.menuBarHeight;
 
+    this.padelWidth = Math.max(0.15 * this.canvas.width, 75);
+
     this.padelX = (this.canvas.width / 2) - (this.padelWidth / 2);
     this.padelY = this.canvas.height - this.padelHeight;
 
@@ -128,7 +130,7 @@ export class Game {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
     this.ctx.fillStyle = "#4e44dd";
-    if (this.padelWidth > 100) {
+    if (this.padelWidth > (this.canvas.width * 0.1) && this.padelWidth > 70) {
       this.padelWidth -= 0.015;
     }
     
@@ -265,7 +267,7 @@ export class Game {
       const ballDirection = Math.floor(Math.random() * 2);
       this.ballSpeedX = ballDirection ? this.ballSpeedX : -this.ballSpeedX;
 
-      this.padelWidth = 200;
+      this.padelWidth = Math.max(0.15 * this.canvas.width, 75);
 
       this.continue = true;
 
