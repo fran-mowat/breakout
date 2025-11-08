@@ -8,55 +8,63 @@ import { Brick } from '../types/brick';
   styleUrl: './game.scss'
 })
 export class Game {
-  private canvas!: HTMLCanvasElement;
-  private ctx!: CanvasRenderingContext2D;
+  canvas!: HTMLCanvasElement;
+  ctx!: CanvasRenderingContext2D;
 
-  private padelWidth!: number;
-  private padelHeight = 15;
-  private padelX!: number;
-  private padelY!: number;
-  private padelSpeed = 15;
+  padelWidth!: number;
+  padelHeight = 15;
+  padelX!: number;
+  padelY!: number;
+  padelSpeed = 15;
 
-  private ballRadius!: number;
-  private ballX!: number;
-  private ballY!: number;
-  private ballSpeedX = 5;
-  private ballSpeedY = 5;
+  ballRadius!: number;
+  ballX!: number;
+  ballY!: number;
+  ballSpeedX = 5;
+  ballSpeedY = 5;
 
-  private bricks: Brick[][] = [];
+  bricks: Brick[][] = [];
   
-  private brickColours = ['#dd6d44', '#ddc444', '#58dd44', '#44ddaa', '#44a2dd'];
-  private brickPaddingX = 60;
-  private brickPaddingY = 20;
-  private columnCount = 10;  
-  private rowCount = 5;
+  brickColours = ['#dd6d44', '#ddc444', '#58dd44', '#44ddaa', '#44a2dd'];
+  brickPaddingX = 60;
+  brickPaddingY = 20;
+  columnCount = 10;  
+  rowCount = 5;
   
-  private brickGapX!: number; 
-  private brickWidth!: number;
-  private brickGapY!: number;
-  private brickHeight!: number;
+  brickGapX!: number; 
+  brickWidth!: number;
+  brickGapY!: number;
+  brickHeight!: number;
 
-  private menuBarHeight = 70;
+  menuBarHeight = 70;
 
-  private continue = false;
+  continue = false;
   score = 0;
-  highScore!: number;
+  highScore = 0;
 
-  private startText!: HTMLElement;
-  private restartText!: HTMLElement;
+  startText!: HTMLElement;
+  restartText!: HTMLElement;
 
-  private darkMode = true; 
+  darkMode = true; 
   modeSvg = 'dark-mode.svg';
 
-  constructor(private ngZone: NgZone, private changeDetectorRef: ChangeDetectorRef){ }
+  viewInit = false;
 
-  ngOnInit(){
+  constructor(private ngZone: NgZone, private changeDetectorRef: ChangeDetectorRef){
+    this.highScore = Number(localStorage.getItem("highScore")) ?? 0;
+  }
+
+  ngAfterViewInit(){
+    this.runGame = this.runGame.bind(this);
+    this.movePadel = this.movePadel.bind(this);
+    this.checkWindowSize = this.checkWindowSize.bind(this);
+    this.gameLoop = this.gameLoop.bind(this);
+    this.toggleMode = this.toggleMode.bind(this);
+
     this.toggleMode();
 
     this.startText = document.querySelector('#start') as HTMLElement;
     this.restartText = document.querySelector('#restart') as HTMLElement;
-
-    this.highScore = Number(localStorage.getItem("highScore")) ?? 0;
 
     this.canvas = document.querySelector('canvas') as HTMLCanvasElement;
     
@@ -68,17 +76,17 @@ export class Game {
     this.drawElements();
 
     document.addEventListener('click', this.runGame);
-
     document.addEventListener('keydown', this.movePadel);
     document.addEventListener('mousemove', this.movePadel);
-
     window.addEventListener('resize', this.checkWindowSize);
 
     const toggleModeButton = document.querySelector('#toggle-mode') as HTMLElement;
     toggleModeButton.addEventListener('click', this.toggleMode);
+
+    this.viewInit = true;
   }
 
-  private calculateObjectDimensions = () => {
+  calculateObjectDimensions() {
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight - this.menuBarHeight;
 
@@ -96,7 +104,7 @@ export class Game {
     this.brickHeight = 0.8 * (this.canvas.height / (this.rowCount * 4));
   }
 
-  private initialiseBricks = () => {
+  initialiseBricks() {
     let newBricks: Brick[][] = [];
 
     for (let i = 0; i < this.rowCount; i++){
@@ -128,7 +136,7 @@ export class Game {
     this.bricks = newBricks;
   };
 
-  private drawElements = () => {
+  drawElements() {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
     this.ctx.fillStyle = "#4e44dd";
@@ -158,7 +166,7 @@ export class Game {
     }
   }
 
-  private detectCollision = (brick: Brick) => {
+  detectCollision(brick: Brick) {
     const closestX = Math.max(brick.x, Math.min(this.ballX, brick.x + this.brickWidth));
     const closestY = Math.max(brick.y, Math.min(this.ballY, brick.y + this.brickHeight));
 
@@ -189,7 +197,7 @@ export class Game {
     }
   }
 
-  private moveBall = () => {
+  moveBall() {
     this.ballX += this.ballSpeedX;
     this.ballY += this.ballSpeedY;
 
@@ -226,8 +234,8 @@ export class Game {
     }
   }
 
-  private movePadel = (e: Event) => {
-    if (e instanceof KeyboardEvent){
+  movePadel(e: Event) {
+    if (this.viewInit && e instanceof KeyboardEvent){
       if (e.key === 'ArrowRight'){
         this.padelX += this.padelSpeed;
       } else if (e.key === 'ArrowLeft'){
@@ -244,7 +252,7 @@ export class Game {
     }
   }
 
-  private gameLoop = () => {
+  gameLoop() {
     this.moveBall();
     this.drawElements();
 
@@ -253,7 +261,7 @@ export class Game {
     }
   }
 
-  private runGame = (e: MouseEvent) => {
+  runGame(e: MouseEvent) {
     if (e.clientY > this.menuBarHeight){
       document.removeEventListener('click', this.runGame);
       
@@ -279,7 +287,7 @@ export class Game {
     }
   }
 
-  private checkWindowSize = () => {
+  checkWindowSize() {
     this.calculateObjectDimensions();
 
     this.initialiseBricks();
@@ -287,8 +295,8 @@ export class Game {
     this.drawElements();
   }
 
-  private randomiseBallSpeed = (direction: number) => {
-    // returns a pseudorandom number between 3 and 7 (inclusive)
+  randomiseBallSpeed(direction: number) {
+    // returns a pseudo-random number between 3 and 7 (inclusive)
     let random = (Math.random() * 4) + 3;
 
     if (direction > 0){
@@ -298,20 +306,19 @@ export class Game {
     }
   }
 
-  private toggleMode = () => {
-    this.darkMode = !this.darkMode; 
-    const gameComponent = document.querySelector('app-game') as HTMLElement;
+  toggleMode() {
+    this.darkMode = !this.darkMode;
 
     if (this.darkMode){
       this.modeSvg = 'light-mode.svg';
 
-      gameComponent.style.setProperty('--base', '#333');
-      gameComponent.style.setProperty('--highlight', '#fff');
+      document.documentElement.style.setProperty('--base', '#333');
+      document.documentElement.style.setProperty('--highlight', '#fff');
     } else {
       this.modeSvg = 'dark-mode.svg';
 
-      gameComponent.style.setProperty('--base', '#fff');
-      gameComponent.style.setProperty('--highlight', '#333');
+      document.documentElement.style.setProperty('--base', '#fff');
+      document.documentElement.style.setProperty('--highlight', '#333');
     }
 
     this.changeDetectorRef.detectChanges();
