@@ -51,7 +51,7 @@ export class Game {
   viewInit = false;
 
   constructor(private ngZone: NgZone, private changeDetectorRef: ChangeDetectorRef){
-    this.highScore = Number(localStorage.getItem("highScore")) ?? 0;
+    this.highScore = Number(localStorage.getItem("highScore"));
   }
 
   ngAfterViewInit(){
@@ -182,15 +182,19 @@ export class Game {
 
       if (Math.abs(distanceX) > Math.abs(distanceY)){
         if (this.ballX > brick.x){
+          // ball is touching right side of brick
           this.ballSpeedX = Math.abs(this.ballSpeedX);
         } else if (this.ballX < brick.x){
+          // ball is touching left side of brick
           this.ballSpeedX = -Math.abs(this.ballSpeedX);
         }
 
       } else if (Math.abs(distanceX) < Math.abs(distanceY)) {
         if (this.ballY > brick.y){
+          // ball is touching bottom side of brick
           this.ballSpeedY = Math.abs(this.ballSpeedY);
         } else if (this.ballY < brick.y){
+          // ball is touching top side of brick
           this.ballSpeedY = -Math.abs(this.ballSpeedY);
         }
       }
