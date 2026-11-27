@@ -1,59 +1,73 @@
-# Breakout
+# Atari Breakout
+A browser-based recreation of the classic Atari Breakout game, built with Angular and TypeScript. The game uses HTML Canvas to render the playing area, with velocity-based ball movement, collision detection and interactive paddle controls.
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.3.
+## Features
+- **Canvas rendering:** Dynamically draws the ball, paddle and brick layout using the HTML Canvas API.
+- **Ball physics:** Implements velocity-based movement and collision detection against walls, bricks and the paddle.
+- **Paddle controls:** Move the paddle using the left and right arrow keys or mouse movement.
+- **High scores:** Saves the highest score using browser local storage, retaining it between sessions.
+- **Responsive layout:** Recalculates game dimensions when the browser window is resized.
+- **Theme toggle:** Switches between light and dark modes.
 
-## Development server
+## Technologies
+- Angular 20
+- TypeScript
+- HTML5 Canvas API
+- SCSS
+- Jasmine and Karma for unit testing
 
-To start a local development server, run:
+## Getting Started
+
+### Prerequisites
+- Node.js 20.19+, 22.12+ or 24.x
+- npm
+
+### Installation
+Clone the repository:
 
 ```bash
-ng serve
+git clone https://github.com/fran-mowat/breakout.git
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Navigate to the project directory:
+```bash
+cd breakout
+```
 
-## Code scaffolding
+Install dependencies:
+```bash
+npm ci
+```
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Running Locally
+Start the Angular development server:
 
 ```bash
-ng generate component component-name
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open your browser and navigate to:
 
-```bash
-ng generate --help
+```text
+http://localhost:4200/
 ```
+
+The application will automatically reload when source files are modified.
 
 ## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Create a production build:
 
 ```bash
-ng test
+npm run build
 ```
 
-## Running end-to-end tests
+The compiled application will be generated in the `dist` directory.
 
-For end-to-end (e2e) testing, run:
+## Testing
+Run the unit tests:
 
 ```bash
-ng e2e
+npm test
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The test suite covers game functionality including ball movement, collision detection, paddle controls, game initialisation and window resizing.
