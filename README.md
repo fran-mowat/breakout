@@ -1,6 +1,10 @@
 # Atari Breakout
 A browser-based recreation of the classic Atari Breakout game, built with Angular and TypeScript. The game uses HTML Canvas to render the playing area, with velocity-based ball movement, collision detection and interactive paddle controls.
 
+| Light mode | Dark mode | 
+| :------: | :------: |
+| ![Breakout game demo - light mode](./public/game-demo-light.png) | ![Breakout game demo - dark mode](./public/game-demo-dark.png) |
+
 ## Features
 - **Canvas rendering:** Dynamically draws the ball, paddle and brick layout using the HTML Canvas API.
 - **Ball physics:** Implements velocity-based movement and collision detection against walls, bricks and the paddle.
